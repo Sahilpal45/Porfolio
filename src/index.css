@@ -1,0 +1,661 @@
+/* --- Base Variables (Light Mode Default) --- */
+:root {
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+  --bg-light: #f9fafb;
+  --text-dark: #1f2937;
+  --text-muted: #6b7280;
+  --card-bg: #ffffff;
+  --border-color: #e5e7eb;
+  --tag-bg: #eff6ff;
+  --tag-text: #1d4ed8;
+  --score-bg: #f0fdf4;
+  --score-text: #16a34a;
+  --btn-secondary-bg: #e5e7eb;
+  --profile-btn-bg: #f0f6ff;
+  --profile-btn-text: var(--primary-color);
+  --profile-btn-border: #bfdbfe;
+}
+
+/* --- Dark Mode Variables Overrides --- */
+body.dark-theme {
+  --bg-light: #111827;       
+  --text-dark: #f3f4f6;      
+  --text-muted: #9ca3af;     
+  --card-bg: #1f2937;        
+  --border-color: #374151;   
+  --tag-bg: #1e3a8a;         
+  --tag-text: #93c5fd;        
+  --score-bg: #14532d;       
+  --score-text: #4ade80;     
+  --btn-secondary-bg: #374151;
+  --profile-btn-bg: #374151;
+  --profile-btn-text: #f3f4f6;
+  --profile-btn-border: #4b5563;
+}
+
+/* --- Keep all your other layout styles from earlier exactly the same --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  /* 2. Point these directly to dark colors initially so it loads dark instantly */
+  background-color: #111827; 
+  color: #f3f4f6;            
+  
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+body:not(.dark-theme) {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+}
+
+/* Add the button styling to the bottom of your file */
+.theme-toggle-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-dark);
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  margin-left: 10px;
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--border-color);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* --- Layout --- */
+.container {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  border-bottom: 3px solid var(--primary-color);
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/* --- Navbar --- */
+.navbar {
+  background-color: var(--card-bg);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--primary-color);
+}
+
+/* --- Hero Section --- */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero-content {
+  max-width: 800px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.hero h1 span {
+  color: var(--primary-color);
+}
+
+.hero h2 {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 25px;
+}
+
+.hero p {
+  margin-bottom: 15px;
+  color: var(--text-dark);
+}
+
+.hero-buttons {
+  margin-top: 30px;
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  text-decoration: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  background-color: #e5e7eb;
+  color: var(--text-dark);
+}
+
+.btn-secondary:hover {
+  background-color: #d1d5db;
+}
+
+/* --- Skills Section --- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.skill-card {
+  background-color: var(--card-bg);
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.skill-card h3 {
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-tag {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* --- Projects Section --- */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.project-card {
+  background-color: var(--card-bg);
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.project-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.project-header h3 {
+  font-size: 1.5rem;
+}
+
+.project-date {
+  font-size: 0.85rem;
+  background-color: var(--bg-light);
+  padding: 5px 12px;
+  border-radius: 20px;
+  color: var(--text-muted);
+}
+
+.project-tech {
+  color: var(--primary-color);
+  font-weight: 500;
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+}
+
+/* --- Achievements Section --- */
+.achievements-box {
+  background-color: var(--card-bg);
+  padding: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.achievements-box ul {
+  list-style-position: inside;
+}
+
+.achievements-box li {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
+/* --- Footer --- */
+.footer {
+  background-color: #111827;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: 60px;
+}
+
+.footer p {
+  color: #9ca3af;
+  margin-bottom: 15px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: white;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #60a5fa;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; /* Can add a hamburger menu later if needed */
+  }
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+  .project-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}/* --- Experience Section --- */
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.experience-card {
+  background-color: var(--card-bg);
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.experience-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+}
+
+.experience-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.experience-header h3 {
+  font-size: 1.5rem;
+  color: var(--text-dark);
+}
+
+.experience-date {
+  font-size: 0.9rem;
+  background-color: var(--bg-light);
+  padding: 6px 14px;
+  border-radius: 20px;
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+.experience-company {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.experience-location {
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+/* --- Coding Profiles Section --- */
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.profile-card {
+  background-color: var(--card-bg);
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+  border-color: #bfdbfe;
+}
+
+.profile-card h3 {
+  font-size: 1.4rem;
+  color: var(--text-dark);
+  margin-bottom: 5px;
+}
+
+.profile-username {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.profile-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.profile-badge {
+  background-color: #eff6ff;
+  color: var(--primary-color);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.profile-rating {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+/* Update Mobile Responsiveness for new sections */
+@media (max-width: 768px) {
+  .experience-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+.experience-description {
+  margin-top: 15px;
+  padding-left: 20px;
+  list-style-type: disc;
+  color: var(--text-dark);
+}
+
+.experience-description li {
+  margin-bottom: 8px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+/* --- Updated Project Layout Elements --- */
+.project-description-text {
+  margin-bottom: 20px;
+}
+
+.project-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.btn-link {
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.btn-live {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn-live:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-code {
+  border: 1px solid var(--border-color);
+  color: var(--text-dark);
+  background-color: transparent;
+}
+
+.btn-code:hover {
+  background-color: var(--bg-light);
+  border-color: #cbd5e1;
+}
+
+/* --- Profile Action Buttons --- */
+.profile-link-btn {
+  display: inline-block;
+  margin-top: 20px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--primary-color);
+  border: 1px solid #bfdbfe;
+  background-color: #f0f6ff;
+  padding: 6px 16px;
+  border-radius: 6px;
+  width: 100%;
+  transition: all 0.2s ease;
+}
+
+.profile-link-btn:hover {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+/* --- Education Section --- */
+.education-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.education-card {
+  background-color: var(--card-bg);
+  padding: 25px 30px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.education-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+}
+
+.education-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.education-header h3 {
+  font-size: 1.35rem;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.education-date {
+  font-size: 0.85rem;
+  background-color: var(--bg-light);
+  padding: 5px 14px;
+  border-radius: 20px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.education-degree {
+  font-size: 1.05rem;
+  color: var(--primary-color);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.education-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.education-location {
+  color: var(--text-muted);
+}
+
+.education-score {
+  font-weight: 600;
+  color: var(--text-dark);
+  background-color: #f0fdf4;
+  color: #16a34a;
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+
+/* Mobile Responsiveness update for Education */
+@media (max-width: 768px) {
+  .education-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .education-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+.education-score {
+  background-color: var(--score-bg);
+  color: var(--score-text);
+}
+.skill-tag, .profile-badge {
+  background-color: var(--tag-bg);
+  color: var(--tag-text);
+}
+/* Target the secondary button specifically when body has .dark-theme */
+body.dark-theme .btn-secondary {
+  background-color: #374151; /* Your custom dark background color */
+  color: #f3f4f6;            /* Ensures text stays highly visible */
+  border: 1px solid #4b5563; /* Optional: adds a nice subtle border */
+}
+
+/* Optional: change the hover effect in dark theme */
+body.dark-theme .btn-secondary:hover {
+  background-color: #4b5563; 
+}
+/* Change the 'View Profile' button appearance when body has .dark-theme */
+body.dark-theme .profile-link-btn {
+  background-color: #374151; /* Dark gray background */
+  color: #f3f4f6;            /* Light text color */
+  border: 1px solid #4b5563; /* Subtle border that matches dark theme */
+}
+
+/* Update the hover state in dark mode */
+body.dark-theme .profile-link-btn:hover {
+  background-color: var(--primary-color); /* Changes to blue on hover */
+  color: white;
+  border-color: var(--primary-color);
+}
